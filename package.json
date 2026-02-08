@@ -5,7 +5,7 @@
   "main": "dist/server.js",
   "scripts": {
     "dev": "ts-node-dev --respawn --transpile-only src/server.ts",
-    "build": "tsc",
+    "build": "tsc && npm run db:migrate:prod",
     "start": "node dist/server.js",
     "db:migrate": "ts-node src/scripts/migrate.ts",
     "db:migrate:prod": "node dist/scripts/migrate.js",

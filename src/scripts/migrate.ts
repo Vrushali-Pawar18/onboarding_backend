@@ -10,7 +10,7 @@ import { env } from '../config/environment';
  * Create employees table
  */
 const createEmployeesTable = async (): Promise<void> => {
-    const query = `
+  const query = `
     CREATE TABLE IF NOT EXISTS employees (
       id UUID PRIMARY KEY,
       first_name VARCHAR(50) NOT NULL,
@@ -36,15 +36,15 @@ const createEmployeesTable = async (): Promise<void> => {
       USING gin(to_tsvector('english', first_name || ' ' || last_name || ' ' || email));
   `;
 
-    await pool.query(query);
-    console.log('✅ Employees table created/verified');
+  await pool.query(query);
+  console.log('✅ Employees table created/verified');
 };
 
 /**
  * Create updated_at trigger
  */
 const createUpdatedAtTrigger = async (): Promise<void> => {
-    const query = `
+  const query = `
     CREATE OR REPLACE FUNCTION update_updated_at_column()
     RETURNS TRIGGER AS $$
     BEGIN
@@ -61,30 +61,36 @@ const createUpdatedAtTrigger = async (): Promise<void> => {
       EXECUTE FUNCTION update_updated_at_column();
   `;
 
-    await pool.query(query);
-    console.log('✅ Updated_at trigger created');
+  await pool.query(query);
+  console.log('✅ Updated_at trigger created');
 };
 
 /**
  * Run all migrations
  */
 const runMigrations = async (): Promise<void> => {
-    console.log(`\n🔄 Running migrations in ${env.NODE_ENV} environment...\n`);
+  console.log(`\n🔄 Running migrations in ${env.NODE_ENV} environment...\n`);
 
-    try {
-        await createEmployeesTable();
-        await createUpdatedAtTrigger();
+  try {
+    await createEmployeesTable();
+    await createUpdatedAtTrigger();
 
-        console.log('\n✨ All migrations completed successfully!\n');
-    } catch (error) {
-        console.error('❌ Migration failed:', error);
-        throw error;
-    } finally {
-        await pool.end();
-    }
+    console.log('\n✨ All migrations completed successfully!\n');
+  } catch (error) {
+    console.error('❌ Migration failed:', error);
+    throw error;
+  } finally {
+    await pool.end();
+  }
 };
 
-// Run migrations
+// Run migrations when this script is executed directly
 runMigrations()
-    .then(() => process.exit(0))
-    .catch(() => process.exit(1));
+  .then(() => {
+    console.log('Migration complete, exiting...');
+    process.exit(0);
+  })
+  .catch((error) => {
+    console.error('Migration error:', error);
+    process.exit(1);
+  });

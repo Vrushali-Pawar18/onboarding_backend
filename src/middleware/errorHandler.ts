@@ -26,9 +26,10 @@ export const errorHandler = (
     res: Response,
     _next: NextFunction
 ): Response => {
-    // Log error in development
+    // Always log errors for debugging (visible in Render logs)
+    console.error('Error:', error.name, error.message);
     if (isDevelopment) {
-        console.error('Error:', error);
+        console.error('Stack:', error.stack);
     }
 
     // Handle Zod validation errors
