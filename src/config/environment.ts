@@ -18,7 +18,7 @@ interface EnvironmentConfig {
     NODE_ENV: 'development' | 'production' | 'test';
     PORT: number;
     DATABASE_URL: string;
-    CORS_ORIGIN: string;
+    FRONTEND_URL: string;
     RATE_LIMIT_WINDOW_MS: number;
     RATE_LIMIT_MAX_REQUESTS: number;
 }
@@ -54,7 +54,7 @@ export const env: EnvironmentConfig = {
     NODE_ENV: (process.env.NODE_ENV as EnvironmentConfig['NODE_ENV']) || 'development',
     PORT: getEnvNumber('PORT', 5000),
     DATABASE_URL: getEnvVar('DATABASE_URL', 'postgresql://localhost:5432/onboarding'),
-    CORS_ORIGIN: getEnvVar('CORS_ORIGIN', 'http://localhost:3000'),
+    FRONTEND_URL: getEnvVar('FRONTEND_URL', 'http://localhost:3000'),
     RATE_LIMIT_WINDOW_MS: getEnvNumber('RATE_LIMIT_WINDOW_MS', 900000),
     RATE_LIMIT_MAX_REQUESTS: getEnvNumber('RATE_LIMIT_MAX_REQUESTS', 100),
 };

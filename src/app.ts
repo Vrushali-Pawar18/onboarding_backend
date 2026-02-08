@@ -24,7 +24,7 @@ const createApp = (): Application => {
 
     // CORS configuration
     app.use(cors({
-        origin: env.CORS_ORIGIN.split(','),
+        origin: env.FRONTEND_URL.split(','),
         credentials: true,
         methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH'],
         allowedHeaders: ['Content-Type', 'Authorization'],
